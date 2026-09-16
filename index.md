@@ -30,14 +30,16 @@ These instructions are importing from Teams to Windows NVivo 12. Zoom and Mac us
 * Download the DOCX transcript from Microsoft Streams. 
 
 * Use the [converter page here](converter.html) to convert that .docx file to NVivo transcript format (whose file extension is .txt).
+
+* Edit the TXT transcript file if required to anonymise any speaker names (you cannot edit speaker names in NVivo).
     
-* Import that transcript from your download folder into NVivo by opening the recording and clicking *Edit*, then *Import rows*. Use the options *One transcript row for each tab-delimited line*, *File includes header row*, and manually set the obvious field mappings as shown below (details blanked for privacy). There's more information [here](https://help-nv.qsrinternational.com/12/win/v12.1.108-d3ea61/Content/files/import-audio-video-transcripts.htm#Import_a_transcript):
+* Import the transcript from your download folder into NVivo by opening the recording and clicking *Edit*, then *Import rows*. Use the options *One transcript row for each tab-delimited line*, *File includes header row*, and manually set the obvious field mappings as shown below (details blanked for privacy). There's more information [here](https://help-nv.qsrinternational.com/12/win/v12.1.108-d3ea61/Content/files/import-audio-video-transcripts.htm#Import_a_transcript):
 
 * <img src="images/NVivoImport.png">
 
 * Click OK to do the import. If NVivo pops up a dialog with *The timespan of one or more entries...*, click OK
 
-* You'll see the transcript entries have '---' internally instead of paragraph endings (NVivo doesn't have a text transcript input format that supports both speaker identification and multiple paragraphs in a single transcript 'line'). Use *Edit tab - Find & Select - Replace* to replace instances of "---" with "^p^p" (a blank line) or just "^p" (a new line): 
+* You'll see the transcript entries have '---' internally instead of paragraph endings (NVivo doesn't have a text transcript input format that supports both speaker identification and multiple paragraphs in a single transcript 'line'). Use *Edit tab - Find & Select - Replace* to replace instances of "---" with "^p" (a new line): 
 
 * <img src="images/NVivoReplace.png">
 
