@@ -1,7 +1,3 @@
----
-layout: default
----
-  
 <!doctype html>
 <!-- Single web page implementation of a VTT Transcript Converter -->
 <html>
@@ -10,6 +6,7 @@ layout: default
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 
 <!-- ****************************************** Stylesheet *********************************************** -->
 
@@ -30,8 +27,7 @@ footer, #wordsDeleted {
 
 <!-- ****************************************** Javascript Implementation of Conversion **************************************** -->
 
-<script src="https://unpkg.com/pizzip@3.1.1/dist/pizzip.js"></script>
-<script src="https://unpkg.com/pizzip@3.1.1/dist/pizzip-utils.js"></script>
+<script src="vendor/pizzip.min.js"></script>
 <script type="text/javascript">
 
 /* See unit tests below for examples of different formats.
@@ -268,18 +264,21 @@ function onConvertAndDownloadClicked() {
         
     const reader = new FileReader();
     var processedFileContents;
+    reader.onerror = function() {
+        alert("Could not read the selected file: " + reader.error);
+    };
     
     if (filename.match(/.docx$/i)) {
-        reader.onload = function() {
-            // reader.result is a base 64-encoded data URL
-            PizZipUtils.getBinaryContent(reader.result, (error, content) => {
-                if (error) alert( error );
-                const nvivoTranscript = transcriptFromDocx(content);
-                const processedTranscript = fixNvivoTranscript( nvivoTranscript, timeshift, deleteShort );
-                provideResults( processedTranscript, filename.replace(/.docx$/i, ".txt"))
-            });
+        if (typeof PizZip === "undefined") {
+            alert("Could not load the DOCX library. Keep the vendor directory alongside converter.html.");
+            return;
         }
-        reader.readAsDataURL(ChosenFileBlob);
+        reader.onload = function() {
+            const nvivoTranscript = transcriptFromDocx(reader.result);
+            const processedTranscript = fixNvivoTranscript( nvivoTranscript, timeshift, deleteShort );
+            provideResults( processedTranscript, filename.replace(/.docx$/i, ".txt"))
+        }
+        reader.readAsArrayBuffer(ChosenFileBlob);
     } else {
         reader.onload = function() {
                 processedFileContents = transcriptFromVtt( reader.result, source, timeshift, deleteShort );
@@ -617,15 +616,3 @@ if (result !== expectedResult) {
     document.getElementById("unitTestResult").innerHTML = "Self test word timeshift failed.";
 }
 </script>
-
-<!-- ************************************ Google Analytics ****************************** -->
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-762RZQ4E4B"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-762RZQ4E4B');
-</script>
-

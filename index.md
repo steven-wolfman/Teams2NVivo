@@ -8,6 +8,10 @@ This utility converts a Microsoft Teams, Zoom or OneDrive transcript to the [NVi
 
 This utility allows you to use these transcripts with [NVivo](https://www.qsrinternational.com/nvivo-qualitative-data-analysis-software/home), the popular qualitative analysis software. It's written in HTML and JavaScript so only requires your browser to run.
 
+For offline use, download the repository and open `converter.html` locally with
+the included `vendor` directory alongside it. See the README for privacy and
+offline-use details.
+
  NVivo doesn't allow you to code two transcript items at once, so this combines as many items by a single speaker as possible. And Teams transcription times aren't always aligned with the start of the recording, so this implements a 'time shift'.
 
 ## Instructions
